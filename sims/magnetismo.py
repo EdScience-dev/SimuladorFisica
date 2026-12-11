@@ -429,6 +429,16 @@ coincidem (cerca de 11° de diferença).</p>
                     while t < 0.2 and self.dentro(m[1] + ux * t, m[2] + uy * t, 0.003, [m]):
                         t += 0.003
                     X, Y = ox + (m[1] + ux * t) * esc, oy - (m[2] + uy * t) * esc
+                    # se outro ímã está no caminho, a seta para antes da metade da distância até ele:
+                    # não entra no outro ímã (o contorno cobriria as letras S/N) e, na atração, as duas
+                    # setas ficam cada uma na sua metade do espaço, sem se sobrepor
+                    outros = [o for o in self.imas if o is not m]
+                    s, s_max = 0.0, 2 * L + 8
+                    while s < s_max and not self.dentro(m[1] + ux * (t + s / esc), m[2] + uy * (t + s / esc),
+                                                        0.0, outros):
+                        s += 2.0
+                    if s < s_max:
+                        L = max(12.0, s / 2 - 4)
                     X2, Y2 = X + ux * L, Y - uy * L
                     tela.linha(X, Y, X2, Y2, COR["fundo"], 8)
                     tela.seta(X, Y, X2, Y2, COR["verde"], 3, 11, rotulo="F")

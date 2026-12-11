@@ -231,8 +231,10 @@ select{
 
 /* ---------------- telas estreitas ---------------- */
 @media (max-width: 1100px){
-  .sim-grade{ grid-template-columns: 1fr; }
-  .sim-textos{ grid-template-columns: 1fr; }
+  /* minmax(0, …): sem isso a coluna cresce até a fórmula KaTeX mais larga e a página rola para o lado
+     no celular; com ele a fórmula rola dentro do próprio .katex-display */
+  .sim-grade{ grid-template-columns: minmax(0, 1fr); }
+  .sim-textos{ grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px){
   .app{ grid-template-columns: 1fr; }

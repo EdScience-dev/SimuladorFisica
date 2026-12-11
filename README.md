@@ -20,6 +20,10 @@ Autor: Edelvan Chagas
 Cada simulação tem: controles, medidas em tempo real, gráfico, texto de teoria com as equações
 (KaTeX) e uma lista "Experimente" com desafios para o aluno.
 
+**Tema claro e escuro.** O simulador abre no tema claro. O botão **☾ escuro / ☀ claro**, no canto do
+cabeçalho, troca o tema na hora, sem recarregar a simulação. O navegador guarda a escolha para a
+próxima visita.
+
 ## Telas
 
 Prints gerados com `gerar_prints.bat`, que abre cada simulação no Edge sem janela e salva a tela em `screenshots/`.
@@ -188,6 +192,12 @@ class MinhaSim(Simulacao):
 3. Se criou um módulo novo, importe-o em `sims/__init__.py` e inclua o arquivo em `pyscript.toml`.
 4. Rode `py testes/teste_sims.py` para conferir.
 
+**Cores e tema.** Use sempre `COR["..."]` dentro de `desenhar()`, nunca guardada em variável na
+importação: o dicionário `COR` muda de conteúdo quando o tema é trocado. Para um tom que precisa ser
+diferente em cada tema, use `conforme_tema(escuro, claro)`, de `nucleo/tela.py`. Se a simulação guarda
+desenhos prontos (camadas ou mapas de pixels), apague-os em `tema_mudou(self)`. A versão padrão já
+zera `self._chave`.
+
 ## Testes
 
 ```
@@ -195,4 +205,9 @@ py testes/teste_sims.py                          # todas as simulações, sem na
 py servidor.py --sem-navegador                   # em outro terminal
 py testes/teste_navegador.py                     # navegador real (Edge sem janela)
 py testes/teste_navegador.py --celular pendulo   # tela de celular, só uma simulação
+py testes/teste_navegador.py --tema=escuro       # testa no tema escuro (o padrão é o claro)
 ```
+
+Outras opções do `teste_navegador.py`: `--porta=N` (porta do servidor, padrão 8765),
+`--porta-cdp=N` (porta de controle do Edge, padrão 9333) e `--pasta=DIR` (onde salvar as capturas).
+O `teste_sims.py` também alterna o tema no meio do teste de cada simulação.

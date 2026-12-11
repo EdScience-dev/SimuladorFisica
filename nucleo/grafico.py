@@ -1,7 +1,7 @@
 """Gráfico de séries temporais desenhado na Tela (eixo x = tempo da simulação)."""
 import math
 
-from .tela import COR, cor_atual, fmt
+from .tela import COR, FONTE_SANS, cor_atual, fmt
 
 
 def passo_bonito(intervalo, alvo=5):
@@ -92,6 +92,8 @@ class Grafico:
         tem2 = any(e == 2 for _, _, e in series)
         W, H = tela.W, tela.H
         esq, dir_, topo, base = 58, (58 if tem2 else 14), 30, 30
+        legenda = self._legenda(tela, series, esq, W)
+        topo += 16 * (legenda[-1][1] if legenda else 0)  # legenda em mais de uma linha (tela estreita)
         larg, alt = W - esq - dir_, H - topo - base
         if larg < 20 or alt < 20:
             return
@@ -186,9 +188,26 @@ class Grafico:
         tela.restaurar()
 
         # legenda
-        x = esq
+        for x, lin, rot, cor in legenda:
+            y = 14 + 16 * lin
+            tela.linha(x, y, x + 16, y, cor, 3)
+            tela.texto(rot, x + 22, y, COR["texto"], 12, "left", "middle")
+
+    @staticmethod
+    def _legenda(tela, series, esq, W):
+        """Posições da legenda: [(x, linha, rótulo, cor)]. Tudo numa linha quando cabe; se um rótulo
+        passaria da borda direita, ele vai para a linha de baixo (e, se nem assim couber, o
+        "(eixo à direita)" é abreviado)."""
+        c = tela.ctx
+        c.font = f"400 12px {FONTE_SANS}"
+        itens = []
+        x, lin = esq, 0
         for nome, cor, eixo in series:
             rot = nome + ("  (eixo à direita)" if eixo == 2 else "")
-            tela.linha(x, 14, x + 16, 14, cor, 3)
-            tela.texto(rot, x + 22, 14, COR["texto"], 12, "left", "middle")
+            if x > esq and x + 22 + c.measureText(rot).width > W - 4:
+                x, lin = esq, lin + 1
+            if eixo == 2 and x + 22 + c.measureText(rot).width > W - 4:
+                rot = nome + "  (eixo dir.)"
+            itens.append((x, lin, rot, cor))
             x += 22 + len(rot) * 6.6 + 22
+        return itens
