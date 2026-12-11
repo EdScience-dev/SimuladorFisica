@@ -1,7 +1,8 @@
 """Servidor local para rodar o simulador no navegador.
 
-O PyScript precisa buscar os arquivos .py por HTTP; por isso abrir o index.html
-com dois cliques (file://) não funciona. Rode:
+Serve as duas versões: index.html (JavaScript, a principal) e python.html (PyScript).
+A versão JavaScript também abre com dois cliques no index.html, sem servidor. A versão
+Python não: o PyScript precisa buscar os arquivos .py por HTTP. Rode:
 
     py servidor.py            (abre o navegador sozinho)
     py servidor.py 8080       (outra porta)
@@ -56,6 +57,7 @@ def main():
         return
     with srv:
         print(f"Simulador de Física rodando em {url}")
+        print(f"Versão Python (PyScript): {url}python.html")
         print("Feche esta janela (ou Ctrl+C) para parar.")
         if "--sem-navegador" not in sys.argv:
             threading.Timer(0.6, lambda: webbrowser.open(url)).start()

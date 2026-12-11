@@ -6,9 +6,11 @@ Usa o protocolo de depuração do Chromium (CDP) com um cliente WebSocket
 mínimo, só com a biblioteca padrão. Requer o servidor rodando:
 
     py servidor.py --sem-navegador
-    py testes/teste_navegador.py [--pasta=CAPTURAS] [--celular] [--tema=claro|escuro]
+    py testes/teste_navegador.py [--py] [--pasta=CAPTURAS] [--celular] [--tema=claro|escuro]
                                  [--porta-cdp=9333] [id1 id2 ...]
 
+Sem --py testa a versão JavaScript (index.html); com --py, a versão Python (python.html).
+Na versão JS, as simulações que ainda só existem em Python ficam de fora.
 --tema escolhe o tema antes de a página abrir (sem ele, vale o padrão da página: claro).
 --porta-cdp permite rodar vários testes ao mesmo tempo (uma porta para cada).
 --porta=NNNN usa um servidor em outra porta (padrão 8765).
@@ -27,6 +29,8 @@ import urllib.request
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 URL = "http://localhost:%d/" % next((int(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("--porta=")),
                                     8765)
+if "--py" in sys.argv:
+    URL += "python.html"   # versão Python (PyScript); sem --py, testa a versão JavaScript (index.html)
 PORTA_CDP = next((int(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("--porta-cdp=")), 9333)
 
 
@@ -151,10 +155,11 @@ def main():
         cdp.cmd("Page.navigate", url=URL)
         t0 = time.time()
         if not esperar(cdp, "document.getElementById('carregando') && document.getElementById('carregando').hidden"):
-            print("FALHA: o Python não terminou de carregar.", cdp.js("document.getElementById('carregando-msg').textContent"))
+            print("FALHA: a página não terminou de carregar.", cdp.js("document.getElementById('carregando-msg').textContent"))
             return 1
-        print(f"Python carregado em {time.time() - t0:.1f} s")
-        ids = args or cdp.js("Array.from(document.querySelectorAll('#cartoes a')).map(a => a.getAttribute('href').slice(1))")
+        print(f"{'Python' if '--py' in sys.argv else 'Página JS'} carregado em {time.time() - t0:.1f} s")
+        ids = args or cdp.js("Array.from(document.querySelectorAll('#cartoes a:not([data-python])'))"
+                             ".map(a => a.getAttribute('href').slice(1))")
         falhas = 0
         for ident in ids:
             cdp.js(f"location.hash = '{ident}'")
