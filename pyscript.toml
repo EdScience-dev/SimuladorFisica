@@ -1,0 +1,16 @@
+name = "Laboratório Virtual de Física"
+
+# Arquivos Python copiados para o sistema de arquivos virtual do Pyodide.
+# Ao criar um módulo novo em sims/, acrescente-o aqui também.
+[files]
+"./nucleo/__init__.py" = "./nucleo/__init__.py"
+"./nucleo/tela.py" = "./nucleo/tela.py"
+"./nucleo/grafico.py" = "./nucleo/grafico.py"
+"./nucleo/sim.py" = "./nucleo/sim.py"
+"./sims/__init__.py" = "./sims/__init__.py"
+"./sims/mecanica.py" = "./sims/mecanica.py"
+"./sims/eletricidade.py" = "./sims/eletricidade.py"
+"./sims/magnetismo.py" = "./sims/magnetismo.py"
+"./sims/eletromagnetismo.py" = "./sims/eletromagnetismo.py"
+"./sims/ondas.py" = "./sims/ondas.py"
+"./sims/termodinamica.py" = "./sims/termodinamica.py"

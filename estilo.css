@@ -1,0 +1,254 @@
+/* Laboratório Virtual de Física — mesma identidade visual da Bancada de Estudos */
+:root{
+  --bg:        #12151A;
+  --surface:   #1A1F26;
+  --surface-2: #202631;
+  --line:      #2B323D;
+  --text:      #E7E9EC;
+  --muted:     #8A94A6;
+  --amber:     #E8A33D;
+  --teal:      #5FC9C0;
+  --teal-dim:  #2E4A47;
+  --red:       #D9695F;
+  --grade-fundo: rgba(255,255,255,0.02);
+  --dica-fundo:  rgba(18,21,26,.8);
+  --erro-fundo:  #3a1f1d;
+  --erro-texto:  #ffd9d4;
+  --sel-texto:   #14181c;
+  --mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --radius: 3px;
+  color-scheme: dark;
+}
+
+/* Tema claro (padrão; o escuro acima vale quando data-tema="escuro").
+   Os tons de destaque são mais escuros que no tema escuro, para ler bem no branco.
+   Mantenha em sintonia com a paleta CLARO de nucleo/tela.py (cores do canvas). */
+:root[data-tema="claro"]{
+  --bg:        #F4F6F8;
+  --surface:   #FFFFFF;
+  --surface-2: #EEF1F5;
+  --line:      #D6DCE3;
+  --text:      #1C2129;
+  --muted:     #5E6978;
+  --amber:     #A65E08;
+  --teal:      #0F7A71;
+  --teal-dim:  #9FD3CE;
+  --red:       #C2412F;
+  --grade-fundo: rgba(20,30,45,0.045);
+  --dica-fundo:  rgba(255,255,255,.9);
+  --erro-fundo:  #FDECEA;
+  --erro-texto:  #8A1F14;
+  --sel-texto:   #FFFFFF;
+  color-scheme: light;
+}
+
+*{ box-sizing: border-box; }
+html, body{ margin: 0; }
+body{
+  background: var(--bg);
+  background-image:
+    linear-gradient(var(--grade-fundo) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade-fundo) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection{ background: var(--amber); color: var(--sel-texto); }
+a{ color: var(--teal); }
+[hidden]{ display: none !important; }
+
+/* ---------------- carregamento ---------------- */
+.carregando{
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: var(--bg); text-align: center; padding: 16px;
+  transition: opacity .4s;
+}
+.carregando.sumindo{ opacity: 0; pointer-events: none; }
+.atomo{ width: 96px; height: 96px; animation: girar 6s linear infinite; }
+.atomo .nucleo{ fill: var(--amber); }
+.atomo .orbita{ fill: none; stroke: var(--teal); stroke-width: 2; opacity: .8; }
+@keyframes girar{ to{ transform: rotate(360deg); } }
+.carregando-tit{ font-family: var(--mono); font-size: 18px; font-weight: 600; }
+.carregando-msg{ color: var(--muted); font-size: 14px; line-height: 1.5; }
+.carregando-barra{ width: 220px; height: 3px; background: var(--line); overflow: hidden; border-radius: 2px; }
+.carregando-barra div{ width: 40%; height: 100%; background: var(--teal); animation: correr 1.2s ease-in-out infinite; }
+@keyframes correr{ from{ transform: translateX(-100%); } to{ transform: translateX(250%); } }
+
+/* ---------------- layout ---------------- */
+.app{ display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+
+.lateral{
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  padding: 22px 0 24px;
+  height: 100vh; position: sticky; top: 0;
+  overflow-y: auto;
+  display: flex; flex-direction: column;
+}
+.marca{ padding: 0 20px 18px; border-bottom: 1px solid var(--line); position: relative; }
+.bt-tema{
+  position: absolute; top: -4px; right: 14px;
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 3px 7px; cursor: pointer; line-height: 1.3;
+}
+@media (hover: hover){
+  .bt-tema:hover{ border-color: var(--teal); color: var(--text); }
+}
+/* foco pelo teclado: o anel padrão do navegador quase some no fundo escuro */
+.bt-tema:focus-visible{ outline: 2px solid var(--teal); outline-offset: 2px; color: var(--text); }
+:root[data-tema="claro"] .so-escuro, :root:not([data-tema="claro"]) .so-claro{ display: none; }
+.marca-link{ text-decoration: none; color: inherit; display: block; }
+.marca-sup{ font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--teal); text-transform: uppercase; }
+.marca-tit{ font-family: var(--mono); font-size: 17px; font-weight: 600; margin: 4px 0 2px; }
+.marca-sub{ font-size: 12px; color: var(--muted); }
+
+.menu-det{ flex: 1; }
+.menu-det > summary{ display: none; }
+.busca{ margin: 14px 20px; }
+.busca input{
+  width: 100%; background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+  font-family: var(--mono); font-size: 12.5px; padding: 8px 10px; border-radius: var(--radius);
+}
+.busca input:focus{ outline: 1px solid var(--teal); border-color: var(--teal); }
+.busca input::placeholder{ color: var(--muted); }
+
+.menu-area{
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--amber); padding: 12px 20px 6px;
+}
+.menu-item{
+  display: block; padding: 6px 20px 6px 30px; font-size: 13.5px;
+  color: var(--text); text-decoration: none; border-left: 2px solid transparent;
+}
+.menu-item:hover{ background: var(--surface-2); }
+.menu-item.ativo{ border-left-color: var(--teal); color: var(--teal); background: var(--surface-2); }
+
+.credito{ padding: 18px 20px 0; margin-top: 16px; border-top: 1px solid var(--line); font-family: var(--mono); }
+.credito-sup{ font-size: 10.5px; letter-spacing: .12em; color: var(--teal); text-transform: uppercase; }
+.credito-nome{ font-size: 12.5px; margin-top: 6px; }
+.credito-sub{ font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+.principal{ padding: 28px 32px 48px; min-width: 0; }
+
+/* ---------------- início ---------------- */
+.inicio{ max-width: 1150px; }
+.boas-vindas{ font-family: var(--serif); font-weight: 600; font-size: 30px; margin: 30px 0 10px; }
+.intro{ color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 820px; }
+.cartoes-area{
+  font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--amber); margin: 30px 0 10px;
+}
+.cartoes-grade{ display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.cartao-sim{
+  display: block; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; transition: border-color .15s, transform .15s;
+}
+.cartao-sim:hover{ border-color: var(--teal); transform: translateY(-1px); }
+.cartao-sim-tit{ font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.cartao-sim-txt{ color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+/* ---------------- página da simulação ---------------- */
+.sim-topo{ margin-bottom: 16px; }
+.sim-area{ font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+.sim-titulo{ font-family: var(--serif); font-weight: 600; font-size: 28px; margin: 4px 0 6px; }
+.sim-resumo{ color: var(--muted); margin: 0; font-size: 15px; line-height: 1.5; max-width: 900px; }
+
+.sim-grade{ display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.col-palco, .col-lado{ display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.palco{
+  position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 72vh;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.palco canvas{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.dica{
+  position: absolute; left: 10px; bottom: 10px; pointer-events: none;
+  font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  background: var(--dica-fundo); border: 1px solid var(--line); padding: 4px 8px; border-radius: var(--radius);
+}
+.erro{
+  position: absolute; left: 10px; right: 10px; top: 10px;
+  background: var(--erro-fundo); border: 1px solid var(--red); color: var(--erro-texto);
+  font-family: var(--mono); font-size: 12px; padding: 8px 10px; white-space: pre-wrap; border-radius: var(--radius);
+}
+
+.barra-ctrl{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bt{
+  font-family: var(--mono); font-size: 12.5px; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 7px 12px; cursor: pointer;
+}
+.bt:hover{ border-color: var(--teal); }
+.bt-pri{ border-color: var(--teal-dim); color: var(--teal); min-width: 104px; }
+.vel{ font-family: var(--mono); font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+select{
+  font-family: var(--mono); font-size: 12.5px; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 8px;
+}
+.tempo{ margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--amber); }
+
+.cartao{ background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.cartao-tit{
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 10px;
+}
+.grafico{ position: relative; width: 100%; height: 220px; }
+.grafico canvas{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* controles */
+.controles{ display: flex; flex-direction: column; gap: 12px; }
+.ctrl-topo{ display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 4px; }
+.ctrl-val{ font-family: var(--mono); color: var(--amber); white-space: nowrap; }
+.ctrl input[type=range]{ width: 100%; accent-color: var(--teal); }
+.ctrl select{ width: 100%; }
+.ctrl-caixa{ display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+.ctrl-caixa input{ accent-color: var(--teal); width: 15px; height: 15px; }
+.ctrl .bt{ width: 100%; }
+
+/* medidas */
+.medidas{ width: 100%; border-collapse: collapse; font-size: 13px; }
+.medidas td{ padding: 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.medidas tr:last-child td{ border-bottom: none; }
+.medidas td:last-child{ text-align: right; font-family: var(--mono); color: var(--amber); white-space: nowrap; padding-left: 10px; }
+.medidas tr.sec td{ color: var(--teal); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding-top: 10px; }
+
+/* textos */
+.sim-textos{ display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.teoria{ font-size: 14.5px; line-height: 1.6; }
+.teoria p{ margin: 0 0 10px; }
+.teoria h3{ font-family: var(--mono); font-size: 13px; color: var(--amber); margin: 16px 0 6px; font-weight: 600; }
+.teoria .katex-display{ margin: 8px 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.teoria .nota{ color: var(--muted); font-size: 13.5px; border-left: 2px solid var(--amber); padding-left: 10px; }
+.desafios{ margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.55; }
+.desafios li{ margin-bottom: 8px; }
+.desafios li::marker{ color: var(--amber); font-family: var(--mono); }
+
+/* ---------------- telas estreitas ---------------- */
+@media (max-width: 1100px){
+  .sim-grade{ grid-template-columns: 1fr; }
+  .sim-textos{ grid-template-columns: 1fr; }
+}
+@media (max-width: 860px){
+  .app{ grid-template-columns: 1fr; }
+  .lateral{ position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 16px 0 8px; }
+  .menu-det > summary{
+    display: block; cursor: pointer; padding: 12px 16px 4px; font-family: var(--mono); font-size: 12px;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--teal);
+  }
+  .marca{ padding: 0 16px 14px; }
+  /* área de toque maior que o botão (invisível), para o dedo acertar no celular */
+  .bt-tema::after{ content: ""; position: absolute; inset: -10px -8px; }
+  .credito{ display: none; }
+  .principal{ padding: 16px 16px 40px; }
+  .palco{ aspect-ratio: 4 / 3; }
+  .dica{ font-size: 10px; left: 6px; bottom: 6px; padding: 3px 6px; }
+  .boas-vindas{ font-size: 24px; margin-top: 10px; }
+  .sim-titulo{ font-size: 23px; }
+  .tempo{ margin-left: 0; }
+}

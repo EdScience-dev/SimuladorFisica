@@ -1,0 +1,198 @@
+# Laboratório Virtual de Física
+
+Simulador de física educacional para o Ensino Médio que roda no navegador e é escrito em Python.
+O Python roda dentro do próprio navegador via [PyScript](https://pyscript.net) (Pyodide / WebAssembly),
+então não há servidor de aplicação: basta servir os arquivos estáticos.
+
+Autor: Edelvan Chagas
+
+## Simulações (22)
+
+| Área | Simulações |
+|---|---|
+| Mecânica | Lançamento oblíquo · Pêndulo simples · Massa-mola (MHS) · Plano inclinado com atrito · Colisões 1D |
+| Eletricidade | Campo elétrico de cargas pontuais · Lei de Ohm e associação de resistores · Carga e descarga de capacitor (RC) |
+| Magnetismo | Ímãs, linhas de campo, limalha e bússolas (inclui a Terra) · Campo de correntes: fio, espira e solenoide (Oersted) · Força sobre fio em trilhos (F = B·i·L) · Força entre fios paralelos · Carga em campo magnético (Lorentz / espectrômetro) |
+| Eletromagnetismo | Indução de Faraday-Lenz · Gerador elétrico com anéis (CA) e comutador (CC) |
+| Ondas e Óptica | Ondas em uma corda (estacionárias) · Interferência de duas fontes · Refração e reflexão total · Lentes e formação de imagens |
+| Termodinâmica | Gás ideal com partículas · Transformações gasosas e 1ª lei · Condução de calor em barra |
+
+Cada simulação tem: controles, medidas em tempo real, gráfico, texto de teoria com as equações
+(KaTeX) e uma lista "Experimente" com desafios para o aluno.
+
+## Telas
+
+Prints gerados com `gerar_prints.bat`, que abre cada simulação no Edge sem janela e salva a tela em `screenshots/`.
+
+### Mecânica
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="screenshots/lancamento.png" width="420" alt="Lançamento oblíquo"><br>Lançamento oblíquo</td>
+<td align="center" width="50%"><img src="screenshots/pendulo.png" width="420" alt="Pêndulo simples"><br>Pêndulo simples</td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="screenshots/massa_mola.png" width="420" alt="Sistema massa-mola"><br>Sistema massa-mola</td>
+<td align="center" width="50%"><img src="screenshots/plano_inclinado.png" width="420" alt="Plano inclinado com atrito"><br>Plano inclinado com atrito</td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="screenshots/colisoes.png" width="420" alt="Colisões em uma dimensão"><br>Colisões em uma dimensão</td>
+<td></td>
+</tr>
+</table>
+
+### Eletricidade
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="screenshots/campo_eletrico.png" width="420" alt="Campo elétrico de cargas pontuais"><br>Campo elétrico de cargas pontuais</td>
+<td align="center" width="50%"><img src="screenshots/circuito.png" width="420" alt="Lei de Ohm e associação de resistores"><br>Lei de Ohm e associação de resistores</td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="screenshots/rc.png" width="420" alt="Carga e descarga de um capacitor (RC)"><br>Carga e descarga de um capacitor (RC)</td>
+<td></td>
+</tr>
+</table>
+
+### Magnetismo
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="screenshots/imas.png" width="420" alt="Ímãs, linhas de campo e bússolas"><br>Ímãs, linhas de campo e bússolas</td>
+<td align="center" width="50%"><img src="screenshots/campo_corrente.png" width="420" alt="Campo magnético de correntes (Oersted)"><br>Campo magnético de correntes (Oersted)</td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="screenshots/forca_fio.png" width="420" alt="Força magnética sobre um fio (trilhos)"><br>Força magnética sobre um fio (trilhos)</td>
+<td align="center" width="50%"><img src="screenshots/fios_paralelos.png" width="420" alt="Força entre fios paralelos"><br>Força entre fios paralelos</td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="screenshots/lorentz.png" width="420" alt="Carga em campo magnético"><br>Carga em campo magnético</td>
+<td></td>
+</tr>
+</table>
+
+### Eletromagnetismo
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="screenshots/inducao.png" width="420" alt="Indução eletromagnética (Faraday-Lenz)"><br>Indução eletromagnética (Faraday-Lenz)</td>
+<td align="center" width="50%"><img src="screenshots/gerador.png" width="420" alt="Gerador elétrico (CA e CC)"><br>Gerador elétrico (CA e CC)</td>
+</tr>
+</table>
+
+### Ondas e Óptica
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="screenshots/corda.png" width="420" alt="Ondas em uma corda"><br>Ondas em uma corda</td>
+<td align="center" width="50%"><img src="screenshots/interferencia.png" width="420" alt="Interferência de ondas (duas fontes)"><br>Interferência de ondas (duas fontes)</td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="screenshots/refracao.png" width="420" alt="Refração e reflexão da luz"><br>Refração e reflexão da luz</td>
+<td align="center" width="50%"><img src="screenshots/lentes.png" width="420" alt="Lentes esféricas e formação de imagens"><br>Lentes esféricas e formação de imagens</td>
+</tr>
+</table>
+
+### Termodinâmica
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="screenshots/gas_ideal.png" width="420" alt="Gás ideal: partículas, pressão e temperatura"><br>Gás ideal: partículas, pressão e temperatura</td>
+<td align="center" width="50%"><img src="screenshots/transformacoes.png" width="420" alt="Transformações gasosas e 1ª lei"><br>Transformações gasosas e 1ª lei</td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="screenshots/conducao.png" width="420" alt="Condução de calor em uma barra"><br>Condução de calor em uma barra</td>
+<td></td>
+</tr>
+</table>
+
+## Como abrir
+
+Dê dois cliques em **`iniciar.bat`**. Ele sobe um servidor local e abre o navegador em
+`http://localhost:8765/`.
+
+Ou, no terminal, dentro desta pasta:
+
+```
+py servidor.py
+```
+
+Abrir o `index.html` direto com dois cliques (`file://`) **não funciona**, porque o PyScript precisa
+buscar os arquivos `.py` por HTTP. É preciso internet na primeira abertura, para baixar o PyScript, o
+Pyodide, o KaTeX e as fontes. Depois disso, o navegador guarda esses arquivos em cache.
+
+Cada simulação tem um endereço próprio, por exemplo `http://localhost:8765/#pendulo`.
+
+## Publicar na internet
+
+O site é 100% estático: dá para publicar a pasta inteira no GitHub Pages (por exemplo, como uma
+subpasta do EdScience), sem nenhuma configuração extra.
+
+## Estrutura
+
+```
+index.html          página (layout, cabeçalho, menu)
+estilo.css          visual (mesma identidade da Bancada de Estudos)
+pyscript.toml       lista dos arquivos .py carregados no navegador
+main.py             interface: menu, controles, laço de animação, gráfico
+nucleo/
+  tela.py           desenho no <canvas> (círculo, seta, mola, texto, pixels…)
+  grafico.py        gráfico de séries temporais (com 2º eixo opcional)
+  sim.py            classe base Simulacao e tipos de controle (Slider, Escolha, Caixa, Acao)
+sims/
+  mecanica.py  eletricidade.py  magnetismo.py  eletromagnetismo.py  ondas.py  termodinamica.py
+testes/
+  teste_sims.py     teste rápido de todas as simulações no Python comum (sem navegador)
+  teste_navegador.py  abre cada simulação no Edge sem janela, mede quadros/s e salva capturas
+servidor.py         servidor local sem cache
+iniciar.bat         abre o simulador no navegador (servidor local)
+gerar_prints.bat    gera os prints de todas as simulações em screenshots/
+screenshots/        prints usados neste README
+```
+
+## Como criar uma simulação nova
+
+1. Em um dos módulos de `sims/` (ou num módulo novo), crie uma classe que herda de `Simulacao`:
+
+```python
+class MinhaSim(Simulacao):
+    id = "minha_sim"                     # vira o endereço #minha_sim
+    titulo = "Título"
+    area = "Mecânica"
+    resumo = "Uma frase."
+    teoria = r"<p>Texto com equação $F = m a$.</p>"
+    desafios = ("Pergunta 1", "Pergunta 2")
+    grafico = {"series": [("x (m)", COR["teal"])], "janela": 10}   # ou None
+
+    def parametros(self):
+        return [Slider("m", "Massa", 0.1, 5, 1, 0.1, "kg")]
+
+    def reiniciar(self):      # estado inicial (lê os controles em self.p)
+        self.x = 0.0
+
+    def passo(self, dt):      # física: avança dt segundos
+        ...
+
+    def desenhar(self, tela): # desenho a cada quadro
+        fundo_padrao(tela)
+        tela.circulo(100, 100, 10, COR["teal"])
+
+    def medidas(self):
+        return [("Posição", fmt(self.x, 2, "m"))]
+
+    def amostra(self):        # valores para o gráfico
+        return (self.x,)
+```
+
+2. Acrescente a classe à lista `SIMS` do módulo.
+3. Se criou um módulo novo, importe-o em `sims/__init__.py` e inclua o arquivo em `pyscript.toml`.
+4. Rode `py testes/teste_sims.py` para conferir.
+
+## Testes
+
+```
+py testes/teste_sims.py                          # todas as simulações, sem navegador
+py servidor.py --sem-navegador                   # em outro terminal
+py testes/teste_navegador.py                     # navegador real (Edge sem janela)
+py testes/teste_navegador.py --celular pendulo   # tela de celular, só uma simulação
+```
