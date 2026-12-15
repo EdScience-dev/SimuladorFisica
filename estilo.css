@@ -102,6 +102,24 @@ a{ color: var(--teal); }
 /* foco pelo teclado: o anel padrão do navegador quase some no fundo escuro */
 .bt-tema:focus-visible{ outline: 2px solid var(--teal); outline-offset: 2px; color: var(--text); }
 :root[data-tema="claro"] .so-escuro, :root:not([data-tema="claro"]) .so-claro{ display: none; }
+/* selo EdScience: mesmo desenho e posição da Bancada de Estudos (canto superior direito, fixo) */
+.selo-edscience{
+  position: fixed; top: 16px; right: 20px; z-index: 50;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px 6px 10px;
+  font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--text);
+  text-decoration: none; white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+:root[data-tema="claro"] .selo-edscience{ box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.selo-edscience:hover{ border-color: var(--teal); }
+.selo-edscience:focus-visible{ outline: 2px solid var(--teal); outline-offset: 2px; }
+.selo-edscience .atomo-selo{ width: 18px; height: 18px; flex: none; }
+.selo-edscience .atomo-selo circle{ fill: var(--amber); }
+.selo-edscience .atomo-selo ellipse{ fill: none; stroke: var(--teal); stroke-width: 1.4; }
+/* o título não passa por baixo do selo */
+.boas-vindas, .sim-area, .sim-titulo{ padding-right: 140px; }
 .marca-link{ text-decoration: none; color: inherit; display: block; }
 .marca-sup{ font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--teal); text-transform: uppercase; }
 .marca-tit{ font-family: var(--mono); font-size: 17px; font-weight: 600; margin: 4px 0 2px; }
@@ -254,6 +272,12 @@ select{
   .marca{ padding: 0 16px 14px; }
   /* área de toque maior que o botão (invisível), para o dedo acertar no celular */
   .bt-tema::after{ content: ""; position: absolute; inset: -10px -8px; }
+  /* no celular o selo rola com a página (fixo, cobriria a simulação) e o botão de tema desce
+     para a linha do título, para não ficar embaixo do selo */
+  .selo-edscience{ position: absolute; top: 10px; right: 10px; padding: 5px 10px 5px 8px; font-size: 11px; }
+  .selo-edscience .atomo-selo{ width: 15px; height: 15px; }
+  .bt-tema{ top: 24px; }
+  .boas-vindas, .sim-area, .sim-titulo{ padding-right: 0; }
   .credito{ display: none; }
   .principal{ padding: 16px 16px 40px; }
   .palco{ aspect-ratio: 4 / 3; }
