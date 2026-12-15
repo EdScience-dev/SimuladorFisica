@@ -96,6 +96,9 @@ function fmt(x, casas = 2, unidade = "") {
     if (Math.abs(x) < 0.5 * Math.pow(10, -casas)) x = 0.0;
     s = py.fixo(x, casas).replace(".", ",");
   }
+  if (unidade === "°") {   // grau de ângulo vai junto do número (45°); sem valor, só o traço
+    return s !== "—" ? s + unidade : s;
+  }
   return unidade ? `${s} ${unidade}` : s;
 }
 

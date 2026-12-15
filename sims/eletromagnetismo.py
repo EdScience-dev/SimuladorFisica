@@ -65,6 +65,7 @@ carregamento sem fio de celulares.</p>
         self.eps = 0.0
         self.v_ima = 0.0
         self.xm_ant = self.xm
+        self._avancou = False
 
     def fluxo(self):
         d = self.xm / self.A_EF
@@ -85,6 +86,7 @@ carregamento sem fio de celulares.</p>
         self.v_ima += (v_bruta - self.v_ima) * k
         self.phi_ant = phi
         self.xm_ant = self.xm
+        self._avancou = True
 
     def ao_mudar(self, nome):
         if nome in ("N", "B0", "polo"):
@@ -94,6 +96,12 @@ carregamento sem fio de celulares.</p>
         return max(self.p["N"] * self.p["B0"] * math.pi * self.RAIO ** 2 * 8.6 * 2.0, 1e-6)
 
     def desenhar(self, tela):
+        # quadro sem passo de tempo (pausado ou velocidade 0): o ímã arrastado agora não induz nada;
+        # sem isso, ao continuar, todo o deslocamento cairia num único passo e ε daria um salto falso
+        if not self._avancou:
+            self.phi_ant = self.fluxo()
+            self.xm_ant = self.xm
+        self._avancou = False
         fundo_padrao(tela)
         W, H = tela.W, tela.H
         esc = W / self.LARG
@@ -471,7 +479,7 @@ foi desprezada e a lâmpada vale 10 Ω.</p>
         tela.texto("n", ix + r * 0.6 * nx - 9 * ny, iy + r * 0.6 * ny + 9 * nx, COR["texto"], 11, "center",
                    "middle", mono=True, negrito=True)
         tela.texto("vista de cima", ix, y0 + 9, COR["fraco"], 10, "center", "middle", mono=True)
-        tela.texto(f"θ = {math.degrees(th):.0f}°", ix, y0 + s + 7, COR["texto"], 11, "center", "middle", mono=True)
+        tela.texto(f"θ = {fmt(math.degrees(th), 0, '°')}", ix, y0 + s + 7, COR["texto"], 11, "center", "middle", mono=True)
 
     def medidas(self):
         em = self.eps_max()

@@ -27,6 +27,7 @@
       this.eps = 0.0;
       this.v_ima = 0.0;
       this.xm_ant = this.xm;
+      this._avancou = false;
     }
 
     fluxo() {
@@ -49,6 +50,7 @@
       this.v_ima += (v_bruta - this.v_ima) * k;
       this.phi_ant = phi;
       this.xm_ant = this.xm;
+      this._avancou = true;
     }
 
     ao_mudar(nome) {
@@ -62,6 +64,13 @@
     }
 
     desenhar(tela) {
+      // quadro sem passo de tempo (pausado ou velocidade 0): o ímã arrastado agora não induz nada;
+      // sem isso, ao continuar, todo o deslocamento cairia num único passo e ε daria um salto falso
+      if (!this._avancou) {
+        this.phi_ant = this.fluxo();
+        this.xm_ant = this.xm;
+      }
+      this._avancou = false;
       fundo_padrao(tela);
       const W = tela.W, H = tela.H;
       const esc = W / this.LARG;
@@ -444,7 +453,7 @@
       tela.texto("n", ix + r * 0.6 * nx - 9 * ny, iy + r * 0.6 * ny + 9 * nx, COR.texto, 11, "center",
         "middle", { mono: true, negrito: true });
       tela.texto("vista de cima", ix, y0 + 9, COR.fraco, 10, "center", "middle", { mono: true });
-      tela.texto(`θ = ${py.fixo(py.degrees(th), 0)}°`, ix, y0 + s + 7, COR.texto, 11, "center", "middle", { mono: true });
+      tela.texto(`θ = ${fmt(py.degrees(th), 0, "°")}`, ix, y0 + s + 7, COR.texto, 11, "center", "middle", { mono: true });
     }
 
     medidas() {

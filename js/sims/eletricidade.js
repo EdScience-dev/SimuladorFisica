@@ -333,7 +333,8 @@
         const [mx, my] = this.mouse;
         const wx = (mx - ox) / esc, wy = (oy - my) / esc;
         const [ex, ey, V] = this.campo(wx, wy);
-        const ang = py.degrees(Math.atan2(ey, ex));
+        // campo nulo não tem direção (atan2(0, 0) daria 0°)
+        const ang = (ex || ey) ? py.degrees(Math.atan2(ey, ex)) : NaN;
         r = r.concat([["#No ponteiro do mouse", ""],
           ["Posição", `(${fmt(wx, 2)}; ${fmt(wy, 2)}) m`],
           ["Campo E", fmt_cient(Math.hypot(ex, ey), 3, "N/C")],
@@ -352,6 +353,11 @@
   class Circuito {
     constructor(tela, mx = 80, my = 60, topo_extra = 0) {
       this.tela = tela;
+      // em palcos pequenos as margens encolhem, senão a largura/altura útil fica zero ou negativa
+      // (circuito espelhado). Até 360 × 200 px nada muda.
+      mx = Math.min(mx, tela.W / 4);
+      topo_extra = Math.min(topo_extra, tela.H / 8);
+      my = Math.min(my, (tela.H - topo_extra) / 4);
       this.x0 = mx;
       this.y0 = my + topo_extra;
       this.w = tela.W - 2 * mx;
@@ -410,8 +416,7 @@
   /** Resistor em zigue-zague entre (x1,y1) e (x2,y2); `brilho` (0..1) = aquecimento. */
   function resistor(tela, x1, y1, x2, y2, brilho = 0.0, rotulo = null, lado = 1) {
     const tam = Math.hypot(x2 - x1, y2 - y1);
-    // no Python, tam = 0 dá ZeroDivisionError (o JS daria NaN e seguiria): mesmo comportamento
-    if (tam === 0) throw new Error("ZeroDivisionError: float division by zero");
+    if (tam < 1e-9) return;   // palco degenerado: não há onde desenhar
     const ux = (x2 - x1) / tam, uy = (y2 - y1) / tam;
     const nx = -uy, ny = ux;
     if (brilho > 0.02) {

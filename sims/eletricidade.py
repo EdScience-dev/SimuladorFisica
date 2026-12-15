@@ -322,7 +322,8 @@ intenso.</p>
             mx, my = self.mouse
             wx, wy = (mx - ox) / esc, (oy - my) / esc
             ex, ey, V = self.campo(wx, wy)
-            ang = math.degrees(math.atan2(ey, ex))
+            # campo nulo não tem direção (atan2(0, 0) daria 0°)
+            ang = math.degrees(math.atan2(ey, ex)) if (ex or ey) else math.nan
             r += [("#No ponteiro do mouse", ""),
                   ("Posição", f"({fmt(wx, 2)}; {fmt(wy, 2)}) m"),
                   ("Campo E", fmt_cient(math.hypot(ex, ey), 3, "N/C")),
@@ -338,6 +339,11 @@ class Circuito:
 
     def __init__(self, tela, mx=80, my=60, topo_extra=0):
         self.tela = tela
+        # em palcos pequenos as margens encolhem, senão a largura/altura útil fica zero ou negativa
+        # (circuito espelhado). Até 360 × 200 px nada muda.
+        mx = min(mx, tela.W / 4)
+        topo_extra = min(topo_extra, tela.H / 8)
+        my = min(my, (tela.H - topo_extra) / 4)
         self.x0, self.y0 = mx, my + topo_extra
         self.w = tela.W - 2 * mx
         self.h = tela.H - 2 * my - topo_extra
@@ -383,6 +389,8 @@ def desenhar_cargas(tela, pts, fase, cor, espaco=24.0):
 def resistor(tela, x1, y1, x2, y2, brilho=0.0, rotulo=None, lado=1):
     """Resistor em zigue-zague entre (x1,y1) e (x2,y2); `brilho` (0..1) = aquecimento."""
     tam = math.hypot(x2 - x1, y2 - y1)
+    if tam < 1e-9:   # palco degenerado: não há onde desenhar
+        return
     ux, uy = (x2 - x1) / tam, (y2 - y1) / tam
     nx, ny = -uy, ux
     if brilho > 0.02:

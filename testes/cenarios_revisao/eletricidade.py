@@ -102,10 +102,16 @@ CENARIOS = {
                    ["definir", "sentido", "real"], ["definir", "assoc", "misto"], ["rodar", 30, 10],
                    ["definir", "assoc", "serie"], ["definir", "valores", False], ["rodar", 30, 10],
                    ["tema", "escuro"], ["definir", "U", 24.0], ["definir", "R1", 1.0], ["rodar", 30, 10]]},
-        # palcos extremos (margens maiores que o palco: largura/altura do circuito negativas)
+        # palcos extremos (antes da correção, as margens passavam do palco e o circuito ficava espelhado)
         {"nome": "ele_palco_minusculo", "W": 40, "H": 30,
          "acoes": [["rodar", 10, 5], ["definir", "assoc", "paralelo"], ["rodar", 10, 5],
                    ["definir", "assoc", "misto"], ["rodar", 10, 5]]},
+        # W = 180 e H = 100 davam ZeroDivisionError em resistor() antes da correção
+        {"nome": "ele_palco_w180_h100", "W": 180, "H": 100,
+         "acoes": [["rodar", 10, 5], ["definir", "assoc", "paralelo"], ["rodar", 10, 5],
+                   ["definir", "assoc", "misto"], ["definir", "valores", True], ["rodar", 10, 5]]},
+        {"nome": "ele_palco_estreito_359", "W": 359, "H": 199,
+         "acoes": [["definir", "assoc", "misto"], ["rodar", 20, 5]]},
         {"nome": "ele_palco_largo_baixo", "W": 1400, "H": 120, "tema": "escuro",
          "acoes": [["definir", "assoc", "paralelo"], ["definir", "sentido", "real"], ["rodar", 30, 10]]},
     ],
@@ -126,6 +132,10 @@ CENARIOS = {
         {"nome": "ele_palco_minusculo", "W": 40, "H": 30,
          "acoes": [["rodar", 10, 5], ["ponteiro", "move", 20, 15], ["ponteiro", "baixo", 20, 15],
                    ["rodar", 10, 5]]},
+        # W = 180 dava ZeroDivisionError em resistor() antes da correção
+        {"nome": "ele_palco_w180", "W": 180, "H": 300,
+         "acoes": [["rodar", 20, 5], ["ponteiro", "move", 90, 50], ["ponteiro", "baixo", 90, 50],
+                   ["rodar", 20, 5]]},
         {"nome": "ele_palco_largo_baixo", "W": 1400, "H": 120, "tema": "escuro",
          "acoes": [["definir", "auto", True], ["definir", "R", 1.0], ["definir", "C", 10.0],
                    ["vel", 0.1], ["rodar", 60, 10]]},

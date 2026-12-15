@@ -101,6 +101,8 @@ def fmt(x, casas=2, unidade=""):
         if abs(x) < 0.5 * 10 ** (-casas):
             x = 0.0
         s = f"{x:.{casas}f}".replace(".", ",")
+    if unidade == "°":   # grau de ângulo vai junto do número (45°); sem valor, só o traço
+        return s + unidade if s != "—" else s
     return f"{s} {unidade}" if unidade else s
 
 
