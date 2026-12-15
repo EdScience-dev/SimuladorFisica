@@ -48,6 +48,51 @@ TOL_REL = 1e-6
 TOL_ABS = 1e-6
 
 
+# ======================================================================= seno e cosseno exatos
+# O sin/cos do CPython no Windows (UCRT) às vezes erra o último bit; o do navegador (V8) e o do
+# Pyodide (onde a versão Python roda de verdade) arredondam certo nesses casos. Na maioria das
+# simulações 1 bit some na tolerância, mas no gás ideal (caótico) ele cresce a cada colisão.
+# Por isso, nos módulos abaixo, o lado Python do teste usa sin/cos arredondados corretamente.
+MODULOS_SIN_COS_EXATOS = ("sims.termodinamica",)
+
+
+def _sin_cos_exato(x, cosseno):
+    from decimal import Decimal, localcontext
+    if not math.isfinite(x):
+        return math.cos(x) if cosseno else math.sin(x)
+    with localcontext() as ctx:
+        ctx.prec = 60
+        d = Decimal(x)                     # valor exato do float
+        dois_pi = Decimal("6.283185307179586476925286766559005768394338798750211641949889185")
+        d = d - dois_pi * (d / dois_pi).to_integral_value()
+        termo = Decimal(1) if cosseno else d
+        soma, n, d2 = termo, (0 if cosseno else 1), d * d
+        while True:
+            termo = -termo * d2 / ((n + 1) * (n + 2))
+            n += 2
+            if abs(termo) < Decimal("1e-58"):
+                break
+            soma += termo
+        return float(soma)                 # Decimal → float arredonda corretamente
+
+
+class _MathExata:
+    def __getattr__(self, nome):
+        return getattr(math, nome)
+
+    @staticmethod
+    def sin(x):
+        return _sin_cos_exato(x, False)
+
+    @staticmethod
+    def cos(x):
+        return _sin_cos_exato(x, True)
+
+
+for _nome in MODULOS_SIN_COS_EXATOS:
+    sys.modules[_nome].math = _MathExata()
+
+
 # ======================================================================= canvas que grava
 def _num(v):
     """Número para o registro. NaN e infinito viram texto (o JSON do JS não tem esses valores)."""

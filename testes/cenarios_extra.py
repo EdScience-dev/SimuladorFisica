@@ -83,7 +83,8 @@ def _somar_revisoes():
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         for ident, lista in mod.CENARIOS.items():
-            CENARIOS.setdefault(ident, []).extend(c for c in lista if c["nome"] not in EXCLUIDOS_LIBM)
+            fora = EXCLUIDOS_LIBM | set(getattr(mod, "EXCLUIDOS_LIBM", ()))
+            CENARIOS.setdefault(ident, []).extend(c for c in lista if c["nome"] not in fora)
 
 
 _somar_revisoes()

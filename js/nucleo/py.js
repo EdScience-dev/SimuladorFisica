@@ -10,9 +10,19 @@ var py = {
     return (r !== 0 && (r < 0) !== (b < 0)) ? r + b : r;
   },
 
-  /** a // b do Python (divisão inteira arredondando para baixo). */
+  /** a // b do Python (divisão inteira arredondando para baixo). Mesma conta do CPython para
+   *  floats (parte do resto exato), que pode diferir de Math.floor(a / b) quando a/b arredonda. */
   div(a, b) {
-    return Math.floor(a / b);
+    let mod = a % b;
+    let d = (a - mod) / b;
+    if (mod && ((b < 0) !== (mod < 0))) {
+      mod += b;
+      d -= 1.0;
+    }
+    if (!d) return 0.0;
+    let fd = Math.floor(d);
+    if (d - fd > 0.5) fd += 1.0;
+    return fd;
   },
 
   /** round(x) do Python: empate exato vai para o par (2,5 → 2; 3,5 → 4). */
@@ -58,10 +68,17 @@ var py = {
     return r;
   },
 
-  /** sum() do Python (soma na mesma ordem, da esquerda para a direita). */
-  sum(lista) {
-    let s = 0;
-    for (const v of lista) s += v;
+  /** sum() do Python. Desde o Python 3.12, a soma de floats é compensada (Neumaier): o resultado
+   *  pode diferir no último dígito de uma soma simples. Aqui é a mesma conta do CPython. */
+  sum(lista, inicio = 0) {
+    let s = inicio, c = 0.0;
+    for (const x of lista) {
+      const t = s + x;
+      if (Math.abs(s) >= Math.abs(x)) c += (s - t) + x;
+      else c += (x - t) + s;
+      s = t;
+    }
+    if (c && Number.isFinite(c)) s += c;
     return s;
   },
 
@@ -78,6 +95,61 @@ var py = {
   copysign(x, y) {
     const ax = Math.abs(x);
     return (y < 0 || Object.is(y, -0)) ? -ax : ax;
+  },
+
+  /** random.Random(semente) do Python: mesmo gerador (Mersenne Twister) e mesma semente, então
+   *  sai exatamente a mesma sequência de números. Só random() e uniform(a, b). */
+  Random(semente) {
+    const mt = new Uint32Array(624);
+    let mti = 625;
+    const init_genrand = s => {
+      mt[0] = s >>> 0;
+      for (mti = 1; mti < 624; mti++) {
+        const p = mt[mti - 1] ^ (mt[mti - 1] >>> 30);
+        mt[mti] = (Math.imul(1812433253, p) + mti) >>> 0;
+      }
+    };
+    // random.seed(int): a chave são os blocos de 32 bits de |semente| (init_by_array)
+    let n = Math.abs(Math.trunc(semente));
+    const chave = [];
+    do { chave.push(n % 4294967296); n = Math.floor(n / 4294967296); } while (n > 0);
+    init_genrand(19650218);
+    let i = 1, j = 0;
+    for (let k = Math.max(624, chave.length); k; k--) {
+      const p = mt[i - 1] ^ (mt[i - 1] >>> 30);
+      mt[i] = ((mt[i] ^ Math.imul(p, 1664525)) + chave[j] + j) >>> 0;
+      i++; j++;
+      if (i >= 624) { mt[0] = mt[623]; i = 1; }
+      if (j >= chave.length) j = 0;
+    }
+    for (let k = 623; k; k--) {
+      const p = mt[i - 1] ^ (mt[i - 1] >>> 30);
+      mt[i] = ((mt[i] ^ Math.imul(p, 1566083941)) - i) >>> 0;
+      i++;
+      if (i >= 624) { mt[0] = mt[623]; i = 1; }
+    }
+    mt[0] = 0x80000000;
+    mti = 624;
+    const genrand = () => {
+      if (mti >= 624) {
+        for (let kk = 0; kk < 624; kk++) {
+          const y = (mt[kk] & 0x80000000) | (mt[(kk + 1) % 624] & 0x7fffffff);
+          mt[kk] = mt[(kk + 397) % 624] ^ (y >>> 1) ^ ((y & 1) ? 0x9908b0df : 0);
+        }
+        mti = 0;
+      }
+      let y = mt[mti++];
+      y ^= (y >>> 11);
+      y ^= (y << 7) & 0x9d2c5680;
+      y ^= (y << 15) & 0xefc60000;
+      y ^= (y >>> 18);
+      return y >>> 0;
+    };
+    const random = () => {
+      const a = genrand() >>> 5, b = genrand() >>> 6;
+      return (a * 67108864.0 + b) * (1.0 / 9007199254740992.0);
+    };
+    return { random, uniform: (a, b) => a + (b - a) * random() };
   },
 
   /** max/min do Python com uma chave (key=...). */
