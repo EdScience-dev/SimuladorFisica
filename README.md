@@ -7,7 +7,7 @@ O projeto tem **duas versões com o mesmo conteúdo**:
 
 | Versão | Página | Para quê |
 |---|---|---|
-| **JavaScript** (principal) | `index.html` | Abre na hora (0,4 MB), funciona com dois cliques sem servidor, ideal para mandar o link para os alunos |
+| **JavaScript** (principal) | `index.html` | Abre na hora (0,7 MB), funciona com dois cliques sem servidor, ideal para mandar o link para os alunos |
 | **Python** ([PyScript](https://pyscript.net)) | `python.html` | Versão original e referência. O Python roda dentro do navegador (Pyodide / WebAssembly) |
 
 Por que existem duas, quais as vantagens da versão JavaScript e como as duas são mantidas iguais:

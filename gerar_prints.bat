@@ -8,9 +8,7 @@ echo Iniciando o servidor local...
 start "SimuladorServidor" /min %PY% servidor.py --sem-navegador
 timeout /t 3 /nobreak >nul
 echo Abrindo cada simulacao e salvando os prints (leva alguns minutos)...
-REM --py: tira os prints da versao Python, que ainda tem as 22 simulacoes (as duas versoes
-REM desenham igual). Quando a traducao para JavaScript terminar, pode tirar o --py.
-%PY% testes\teste_navegador.py --py --pasta=screenshots
+%PY% testes\teste_navegador.py --pasta=screenshots
 taskkill /fi "WINDOWTITLE eq SimuladorServidor*" /t /f >nul 2>nul
 echo.
 echo Prints salvos em: %~dp0screenshots
