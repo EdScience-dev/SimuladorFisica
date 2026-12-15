@@ -180,6 +180,7 @@ testes/
   paridade.py         compara as versões Python e JavaScript chamada por chamada
   paridade.html/.js   lado JavaScript do teste de paridade
   cenarios_extra.py   cenários escritos à mão para o teste de paridade
+  cenarios_revisao/   cenários das revisões independentes de cada tradução (somados aos de cima)
 docs/
   VERSAO_JAVASCRIPT.md  por que existe a versão JS, vantagens, como as duas ficam iguais
   PUBLICAR.md           como publicar o site de graça

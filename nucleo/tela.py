@@ -386,7 +386,8 @@ class Tela:
         h = self.H if h is None else h
         try:
             import js
-        except ImportError:
+            js.document   # fora do navegador, "js" pode ser só a pasta js/ do projeto
+        except (ImportError, AttributeError):
             return Tela(CtxNulo(), w, h, self.dpr)
         cv = js.document.createElement("canvas")
         cv.width = max(1, int(w * self.dpr))

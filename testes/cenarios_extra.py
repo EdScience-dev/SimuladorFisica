@@ -54,3 +54,36 @@ CENARIOS = {
          "acoes": [["vel", 0.0], ["rodar", 2, 1], ["vel", 1.0], ["rodar", 30, 10]]},
     ],
 }
+
+
+# ---------------------------------------------------------------------------------------------
+# Cenarios das revisoes independentes de cada traducao (testes/cenarios_revisao/*.py), somados
+# aos de cima. Ficam de fora os que falham por diferenca da biblioteca matematica (libm), e nao
+# da traducao: o teste roda o lado Python em CPython/Windows, enquanto a versao Python de verdade
+# roda no Pyodide, cujo sin() coincide com o do navegador.
+EXCLUIDOS_LIBM = {
+    # sin(45 graus) difere 1 ulp entre CPython/Windows e V8: empate de arredondamento no texto
+    "rev_empate_sin45_alcance",
+    "rev_empate_sin45_altura_lua",
+    # amortecimento forte por ~4000 s: theta cai a numeros subnormais, onde 1 ulp de sin() muda tudo
+    "rev_jupiter_amortecido_muito_longo",
+}
+
+
+def _somar_revisoes():
+    import importlib.util
+    import os
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cenarios_revisao")
+    if not os.path.isdir(pasta):
+        return
+    for arq in sorted(os.listdir(pasta)):
+        if not arq.endswith(".py"):
+            continue
+        spec = importlib.util.spec_from_file_location("_rev_" + arq[:-3], os.path.join(pasta, arq))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        for ident, lista in mod.CENARIOS.items():
+            CENARIOS.setdefault(ident, []).extend(c for c in lista if c["nome"] not in EXCLUIDOS_LIBM)
+
+
+_somar_revisoes()
