@@ -146,6 +146,16 @@ O site é 100% estático. O jeito mais simples é o GitHub Pages, de graça: **S
 Deploy from a branch → `main` / root**. O site fica em `https://edscience-dev.github.io/SimuladorFisica/`.
 Passo a passo e alternativas em [docs/PUBLICAR.md](docs/PUBLICAR.md).
 
+**Antes de cada commit/push que mude CSS ou JS**, rode:
+
+```
+py ferramentas/atualizar_versao.py
+```
+
+O comando carimba um número de versão novo (`estilo.css?v=…`, `js/…?v=…`) no `index.html` e no
+`python.html`. Sem ele, o navegador de quem já visitou o site pode passar até 10 minutos usando o CSS e
+o JS antigos (cache do GitHub Pages) junto com o HTML novo, e a página aparece quebrada.
+
 ## Estrutura
 
 ```
@@ -174,6 +184,7 @@ sims/
 
 ferramentas/
   exportar_dados.py   gera js/dados.js a partir das classes Python
+  atualizar_versao.py carimba ?v= novo no CSS/JS das páginas (rode antes de publicar)
 testes/
   teste_sims.py       teste rápido de todas as simulações no Python comum (sem navegador)
   teste_navegador.py  abre cada simulação no Edge sem janela, mede quadros/s e salva capturas
